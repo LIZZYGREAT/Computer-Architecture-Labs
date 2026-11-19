@@ -336,15 +336,19 @@ if {$suite eq "lab14"} {
     foreach marker [list \
         "LAB19_TLBWI_ARCH_COMMIT_PASS commits=1 index=0 va=00400000 pfn=00000" \
         "LAB19_TLBWI_MAPPED_FETCH_PASS va=00400100 pa=00000100 target_wb=00400100" \
+        "LAB19_TLBWI_REPLAY_PASS stale_if_response=1 stale_drained=1" \
         "TLBWI_ARCH_SCOPE=software_mtc0_entryhi_entrylo_index_then_tlbwi_commit_then_translated_if_fetch" \
-        "TLB_REPLAY_SCOPE=stale_outstanding_response_is_separately_checked_by_forced_event_crosscheck" \
+        "TLB_REPLAY_SCOPE=software_tlbwi_commit_overlapped_with_stalled_accepted_if_response" \
         $pass_marker] {
         if {[string first $marker $sim_text] < 0} {
             error "Lab19 software TLBWI regression missed required marker $marker; inspect $sim_log"
         }
     }
     if {[regexp -all {LAB19_TLBWI_COMMIT_OBSERVED} $sim_text] != 1 ||
-        [regexp -all {LAB19_TLBWI_MAPPED_FETCH va=} $sim_text] < 1} {
+        [regexp -all {LAB19_TLBWI_MAPPED_FETCH va=} $sim_text] < 1 ||
+        [regexp -all {LAB19_TLBWI_INFLIGHT_COMMIT_PASS commits=1} $sim_text] != 1 ||
+        ![regexp {LAB19_TLBWI_REPLAY_PASS stale_if_response=1 stale_drained=1 replay_fetches=([0-9]+)} $sim_text -> replay_fetch_count] ||
+        $replay_fetch_count < 1} {
         error "Lab19 software TLBWI commit/fetch accounting is inconsistent; inspect $sim_log"
     }
 } elseif {$suite eq "lab19"} {
@@ -506,7 +510,7 @@ if {$suite eq "lab14"} {
     puts $result "TLBWI_COMMITS=1"
     puts $result "MAPPED_FETCH=va=00400100,pa=00000100,target_wb=00400100"
     puts $result "ARCHITECTURAL_SCOPE=software mtc0 EntryHi/EntryLo/Index + tlbwi commit + translated IF fetch"
-    puts $result "REPLAY_SCOPE=separate forced-event stale-response crosscheck"
+    puts $result "REPLAY_SCOPE=software tlbwi commit overlapped with an accepted IF AXI read; old response drained and restart fetch accepted"
 } elseif {$suite eq "dhrystone" || $suite eq "coremark"} {
     puts $result "PROGRAM=$suite"
     if {[regexp {PERF_METRICS ([^\r\n]+)} $sim_text -> perf_metrics]} {
