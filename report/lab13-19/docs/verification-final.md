@@ -94,8 +94,8 @@ S0–S5 的历史验收保持原运行源提交，Lab11 golden trace 仍是独�
 - [波形截图交接](../data/wave-capture-log.csv)：共 20 项；`proof_status` 全部仍为 `PENDING_CAPTURE`，人工观察值和时间窗保持空白。
 - [Lab19 WDB/WCFG 哈希清单](../../../results/lab13-lab19/lab19/waveform-index.txt)：列出当前 CACHE、维护、Index/Hit、force replay 和四路写回截图所用文件的 SHA-256。
 
-`L19-06` 的截图 WDB 属于 force-event stale-response 交叉检查；真实软件 TLBWI 提交和映射取指由另一个 Run 验证。`L19-03` 是日志/指标图项，没有 WDB/WCFG。所有截图仍需在 Vivado 中打开对应 WDB/WCFG、人工核对信号值和时间窗，再更新 CSV；当前没有生成或伪造 PNG 截图。
+`L19-06` 的截图 WDB 属于 force-event stale-response 交叉检查；真实软件 TLBWI 提交和映射取指由另一个 Run 验证。`L19-03` 是日志/指标图项，没有 WDB/WCFG。截图由用户按交接 CSV 在 Vivado 中完成并人工核对信号值和时间窗；当前 20 项继续标记为 `PENDING_CAPTURE`，本轮没有生成 PNG。
 
 运行结束检查：`python -m unittest discover -s scripts/tests -p 'test_*.py'` 为 19/19 PASS；`python -m compileall -q scripts/tlb_cache scripts/tests`、`verify.ps1` PowerShell AST 解析和最终 `git diff --check` 均通过。Lab19 CACHE、all94、Dhrystone、CoreMark 分别使用其匹配的 COE/MIF 输入，没有混用镜像。
 
-两份早期成功目录 `revision2-l19-maint-p0-03` 和 `r2l19top03` 未改动；自动审批审查拒绝删除成功运行目录，它们也没有被本报告列作当前最终证据。
+按用户指示，已删除被当前 R3 验收取代的两份重复目录 `revision2-l19-maint-p0-03` 和 `r2l19top03`；当前维护与 Index/Hit 契约分别以 `r3l19-maint-01`、`r3l19-index-02` 作为唯一选定证据。既有 `git-head.txt` 仍保留各历史运行当时的工作区状态，不作回写。
