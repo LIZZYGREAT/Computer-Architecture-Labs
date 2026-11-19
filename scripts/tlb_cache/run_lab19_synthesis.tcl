@@ -55,6 +55,7 @@ set_property simulator_language Mixed [current_project]
 set ip_source_root [file join $run_dir ip-src]
 file mkdir $ip_source_root
 set staged_ip_files [list]
+set staged_ip_inputs [list]
 foreach source_ip $ip_sources {
     set ip_name [file rootname [file tail $source_ip]]
     set staged_ip_dir [file join $ip_source_root $ip_name]
@@ -69,7 +70,12 @@ foreach source_ip $ip_sources {
         if {[string first $source_coe_ref $xci_text] < 0} {
             error "expected axi_ram COE reference was not found in $source_ip"
         }
-        set xci_text [string map [list $source_coe_ref [file normalize $input_coe]] $xci_text]
+        set staged_coe [file join $staged_ip_dir [file tail $input_coe]]
+        file copy -force $input_coe $staged_coe
+        lappend staged_ip_inputs $staged_coe
+        # Keep the IP input relative to its staged XCI so IP generation does
+        # not need to resolve an absolute Windows drive path.
+        set xci_text [string map [list $source_coe_ref [file tail $staged_coe]] $xci_text]
         set xci_out [open $staged_ip w]
         puts -nonewline $xci_out $xci_text
         close $xci_out
@@ -98,6 +104,9 @@ puts $active_file "PROJECT_XPR=$project_xpr"
 foreach source_file [concat $cpu_rtl $common_rtl $staged_ip_files [list $include_header $tlb_rtl]] {
     puts $active_file "SOURCE=$source_file"
 }
+foreach input_file $staged_ip_inputs {
+    puts $active_file "IP_INPUT=$input_file"
+}
 close $active_file
 
 set pre_synth_file [open [file join $run_dir synthesis-run.txt] w]
@@ -105,7 +114,7 @@ puts $pre_synth_file "SYNTH_TOP=soc_axi_lite_top"
 puts $pre_synth_file "PART=$part"
 puts $pre_synth_file "VIVADO_VERSION=[version -short]"
 puts $pre_synth_file "IP_OBJECTS=[join $ip_objects ,]"
-puts $pre_synth_file "SOURCE_FILE_COUNT=[expr {[llength $cpu_rtl] + [llength $common_rtl] + [llength $staged_ip_files] + 2}]"
+puts $pre_synth_file "SOURCE_FILE_COUNT=[expr {[llength $cpu_rtl] + [llength $common_rtl] + [llength $staged_ip_files] + [llength $staged_ip_inputs] + 2}]"
 close $pre_synth_file
 
 puts "SYNTH_TOP=soc_axi_lite_top"
