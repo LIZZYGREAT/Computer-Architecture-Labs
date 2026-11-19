@@ -42,7 +42,8 @@ module tb_lab19_tlbwi_end_to_end;
             soc_lite.u_cpu.tlb_commit &&
             soc_lite.u_cpu.tlb_op_commit == 3'b010 &&
             soc_lite.u_cpu.if_stage.state == 2'd1 &&
-            soc_lite.u_cpu.u_cache_axi3_bridge.rd_state == 2'd2 &&
+            soc_lite.u_cpu.u_cache_axi3_bridge.rd_state == 2'd1 &&
+            soc_lite.u_cpu.arvalid && soc_lite.u_cpu.arready &&
             (soc_lite.u_cpu.u_cache_axi3_bridge.rd_owner == 3'd1 ||
              soc_lite.u_cpu.u_cache_axi3_bridge.rd_owner == 3'd3) &&
             !soc_lite.u_cpu.inst_sram_data_ok) begin
@@ -110,11 +111,13 @@ module tb_lab19_tlbwi_end_to_end;
                            soc_lite.u_cpu.pipeline_flush);
                 if (!read_stall_active ||
                     soc_lite.u_cpu.if_stage.state !== 2'd1 ||
-                    soc_lite.u_cpu.u_cache_axi3_bridge.rd_state !== 2'd2 ||
+                    soc_lite.u_cpu.u_cache_axi3_bridge.rd_state !== 2'd1 ||
+                    !soc_lite.u_cpu.arvalid || !soc_lite.u_cpu.arready ||
                     soc_lite.u_cpu.inst_sram_data_ok)
-                    $fatal(1, "LAB19_TLBWI_E2E_FAIL=tlbwi_without_outstanding_if_fetch state=%0d rd_state=%0d data_ok=%b",
+                    $fatal(1, "LAB19_TLBWI_E2E_FAIL=tlbwi_without_outstanding_if_fetch state=%0d rd_state=%0d arvalid=%b arready=%b data_ok=%b",
                            soc_lite.u_cpu.if_stage.state,
                            soc_lite.u_cpu.u_cache_axi3_bridge.rd_state,
+                           soc_lite.u_cpu.arvalid, soc_lite.u_cpu.arready,
                            soc_lite.u_cpu.inst_sram_data_ok);
                 $display("LAB19_TLBWI_COMMIT_OBSERVED pc=%08x index=%x vpn2=%05x lo0=%08x lo1=%08x",
                          soc_lite.u_cpu.mem_stage.ms_pc,
@@ -123,6 +126,9 @@ module tb_lab19_tlbwi_end_to_end;
                          soc_lite.u_cpu.cp0_entrylo0,
                          soc_lite.u_cpu.cp0_entrylo1);
                 #1;
+                if (soc_lite.u_cpu.u_cache_axi3_bridge.rd_state !== 2'd2)
+                    $fatal(1, "LAB19_TLBWI_E2E_FAIL=accepted_if_read_not_outstanding rd_state=%0d",
+                           soc_lite.u_cpu.u_cache_axi3_bridge.rd_state);
                 if (!soc_lite.u_cpu.u_tlb.entry_valid[0] ||
                     soc_lite.u_cpu.u_tlb.entry_vpn2[0] !== 19'h00200 ||
                     soc_lite.u_cpu.u_tlb.entry_pfn0[0] !== 20'h00000 ||
@@ -134,7 +140,7 @@ module tb_lab19_tlbwi_end_to_end;
                     $fatal(1, "LAB19_TLBWI_E2E_FAIL=outstanding_if_response_not_marked_stale");
                 replay_pc = soc_lite.u_cpu.if_stage.restart_pc;
                 stale_if_seen = 1'b1;
-                $display("LAB19_TLBWI_INFLIGHT_COMMIT_PASS commits=1 old_fetch_va=%08x axi_owner=%0d rd_state=%0d restart_pc=%08x stale_response=1",
+                $display("LAB19_TLBWI_INFLIGHT_COMMIT_PASS commits=1 old_fetch_va=%08x axi_owner=%0d axi_ar_handshake=1 rd_state=%0d restart_pc=%08x stale_response=1",
                          held_fetch_pc, held_axi_owner,
                          soc_lite.u_cpu.u_cache_axi3_bridge.rd_state, replay_pc);
                 release soc_lite.u_axi_ram.r_and;
