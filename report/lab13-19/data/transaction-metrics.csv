@@ -291,6 +291,26 @@ lab19,r3l19-synthesis-02,hold_failing_endpoints,66,endpoints,results/lab13-lab19
 lab19,r3l19-synthesis-02,unconstrained_inputs,15,ports,results/lab13-lab19/lab19/r3l19-synthesis-02/result.txt,Board XDC absent.
 lab19,r3l19-synthesis-02,unconstrained_outputs,39,ports,results/lab13-lab19/lab19/r3l19-synthesis-02/result.txt,Board XDC absent.
 lab19,r3l19-synthesis-02,place_route_status,NOT_RUN,status,results/lab13-lab19/lab19/r3l19-synthesis-02/result.txt,
+lab19,r3l19-synthesis-05,synth_errors,0,errors,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,vivado_log_errors,0,errors,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,common_path_diagnostics,0,errors,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,synth_warnings,131,warnings,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,synth_critical_warnings,0,warnings,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,slice_luts,34400,LUTs,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,+36.09% vs historical 25278 baseline.
+lab19,r3l19-synthesis-05,lut_as_memory,10582,LUTs,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,slice_registers,11546,registers,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,bram_tiles,256,tiles,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,dsp,0,blocks,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,iob,55,ports,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,setup_wns,4.235,ns,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,Post-synthesis estimate; not timing closure.
+lab19,r3l19-synthesis-05,setup_tns,0,ns,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,setup_failing_endpoints,0,endpoints,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,hold_whs,-0.087,ns,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,hold_ths,-5.338,ns,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,hold_failing_endpoints,66,endpoints,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
+lab19,r3l19-synthesis-05,unconstrained_inputs,15,ports,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,Board XDC absent.
+lab19,r3l19-synthesis-05,unconstrained_outputs,39,ports,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,Board XDC absent.
+lab19,r3l19-synthesis-05,place_route_status,NOT_RUN,status,results/lab13-lab19/lab19/r3l19-synthesis-05/result.txt,
 lab19_perf,r3l19-dhrystone-01,simulation_cpu_frequency_hz,100000000,Hz,results/lab13-lab19/lab19/r3l19-dhrystone-01/simulate.log,Simulator clock reported in PERF_METRICS.
 lab19_perf,r3l19-dhrystone-01,firmware_throughput_frequency_mhz,50,MHz,results/lab13-lab19/lab19/r3l19-dhrystone-01/simulate.log,Firmware performance output uses this configured value.
 lab19_perf,r3l19-coremark-01,simulation_cpu_frequency_hz,100000000,Hz,results/lab13-lab19/lab19/r3l19-coremark-01/simulate.log,Simulator clock reported in PERF_METRICS.
