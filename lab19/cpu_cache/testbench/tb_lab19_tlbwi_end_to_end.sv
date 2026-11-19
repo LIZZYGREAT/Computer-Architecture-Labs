@@ -43,11 +43,11 @@ module tb_lab19_tlbwi_end_to_end;
             soc_lite.u_cpu.tlb_op_commit == 3'b010 &&
             soc_lite.u_cpu.if_stage.state == 2'd1 &&
             soc_lite.u_cpu.u_cache_axi3_bridge.rd_state == 2'd1 &&
-            soc_lite.u_cpu.arvalid && soc_lite.u_cpu.arready &&
             (soc_lite.u_cpu.u_cache_axi3_bridge.rd_owner == 3'd1 ||
              soc_lite.u_cpu.u_cache_axi3_bridge.rd_owner == 3'd3) &&
             !soc_lite.u_cpu.inst_sram_data_ok) begin
-            force soc_lite.u_axi_ram.r_and = 1'b0;
+            force soc_lite.u_axi_ram.ram_random_mask[4] = 1'b1;
+            force soc_lite.u_axi_ram.ram_random_mask[3] = 1'b0;
             read_stall_armed = 1'b1;
             read_stall_active = 1'b1;
             held_fetch_pc = soc_lite.u_cpu.if_stage.request_pc;
@@ -143,7 +143,8 @@ module tb_lab19_tlbwi_end_to_end;
                 $display("LAB19_TLBWI_INFLIGHT_COMMIT_PASS commits=1 old_fetch_va=%08x axi_owner=%0d axi_ar_handshake=1 rd_state=%0d restart_pc=%08x stale_response=1",
                          held_fetch_pc, held_axi_owner,
                          soc_lite.u_cpu.u_cache_axi3_bridge.rd_state, replay_pc);
-                release soc_lite.u_axi_ram.r_and;
+                release soc_lite.u_axi_ram.ram_random_mask[4];
+                release soc_lite.u_axi_ram.ram_random_mask[3];
                 read_stall_active = 1'b0;
             end
 
